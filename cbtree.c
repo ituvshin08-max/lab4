@@ -5,7 +5,8 @@
 */
 void cb_push(CBTree *p, int x)
 {
-        /* Энд оруулах үйлдлийг хийнэ үү */
+        p->cb_arr[p->cb_len] = x;
+        p->cb_len++;
 }
 
 /*
