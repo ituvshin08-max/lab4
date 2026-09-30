@@ -107,7 +107,17 @@ int cb_sibling(const CBTree *p, int idx)
 */
 void cb_preorder(const CBTree *p, int idx)
 {
-        int t;
+        int i,j,k;
+        if(idx >= p->cb_len){
+                return;
+        }
+        printf("%d", p->cb_arr[idx]);
+        int l,r;
+        l =  cb_left(p, idx);
+        r =  cb_right(p, idx);
+        if(l != -1)
+                printf("%d", l);
+        
 }
 
 /*
