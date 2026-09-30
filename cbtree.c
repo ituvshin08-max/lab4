@@ -155,7 +155,7 @@ void cb_descendants(const CBTree *p, int idx)
 */
 int cb_size(const CBTree *p)
 {
-        /* Энд хэмжээг олох үйлдлийг хийнэ үү */	
+        return p->cb_len;	
 }
 
 
