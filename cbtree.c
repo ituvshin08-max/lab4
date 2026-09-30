@@ -15,9 +15,10 @@ void cb_push(CBTree *p, int x)
 */
 int cb_left(const CBTree *p, int idx)
 {
-        if((idx * 2 + 1) <= p->cb_len)
-                return (idx * 2 + 1); 
-        return -1;
+        if((idx * 2 + 1) > p->cb_len){
+                return -1;
+        }
+        return idx * 2 + 1;
 }       
 
 /*
@@ -25,9 +26,13 @@ int cb_left(const CBTree *p, int idx)
   Баруун хүү байхгүй бол -1 буцаана.
 */
 int cb_right(const CBTree *p, int idx)
-{
-        /* Энд баруун хүүхдийн индексийг буцаах үйлдлийг хийнэ үү */
-}
+{       
+        
+        if((idx * 2 + 2) > p->cb_len){
+                  return -1;
+        } 
+        return idx * 2 + 2; 
+}      
 
 /*
   p-ийн зааж буй CBTree-с x тоог хайн
@@ -36,7 +41,12 @@ int cb_right(const CBTree *p, int idx)
 */
 int cb_search(const CBTree *p, int x)
 {
-        /* Энд хайх үйлдлийг хийнэ */	
+        int i;
+        for(i = 0; i < p->cb_len;i++){
+                if(p->cb_arr[i] == x)
+                        return i;
+        }
+        return -1;
 }
 
 /*
