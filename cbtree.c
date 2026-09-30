@@ -218,5 +218,13 @@ int cb_size(const CBTree *p)
 */
 int cb_level(const CBTree *p, int x)
 {
-        /* Энд түвшинг олох үйлдлийг хийнэ үү */
+        int idx;
+        idx = cb_search(p,x);
+        if (idx == -1)
+                return -1;
+        while(idx > 0){
+                idx = (idx - 1) / 2;
+                x++;
+        }
+        return x;
 }
