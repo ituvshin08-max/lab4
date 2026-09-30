@@ -5,8 +5,7 @@
 */
 void cb_push(CBTree *p, int x)
 {
-        p->cb_arr[p->cb_len] = x;
-        p->cb_len++;
+        /* Энд оруулах үйлдлийг хийнэ үү */
 }
 
 /*
@@ -15,24 +14,17 @@ void cb_push(CBTree *p, int x)
 */
 int cb_left(const CBTree *p, int idx)
 {
-        if((idx * 2 + 1) >= p->cb_len){
-                return -1;
-        }
-        return idx * 2 + 1;
-}       
+        /* Энд зүүн хүүхдийн индексийг буцаах үйлдлийг хийнэ үү */
+}
 
 /*
   p-ийн зааж буй CBTree-д idx индекстэй оройны баруун хүүгийн индексийг буцаана.
   Баруун хүү байхгүй бол -1 буцаана.
 */
 int cb_right(const CBTree *p, int idx)
-{       
-        
-        if((idx * 2 + 2) >= p->cb_len){
-                  return -1;
-        } 
-        return idx * 2 + 2; 
-}      
+{
+        /* Энд баруун хүүхдийн индексийг буцаах үйлдлийг хийнэ үү */
+}
 
 /*
   p-ийн зааж буй CBTree-с x тоог хайн
@@ -41,12 +33,7 @@ int cb_right(const CBTree *p, int idx)
 */
 int cb_search(const CBTree *p, int x)
 {
-        int i;
-        for(i = 0; i < p->cb_len;i++){
-                if(p->cb_arr[i] == x)
-                        return i;
-        }
-        return -1;
+        /* Энд хайх үйлдлийг хийнэ */	
 }
 
 /*
@@ -56,10 +43,7 @@ int cb_search(const CBTree *p, int x)
 */
 void cb_ancestors(const CBTree *p, int idx)
 {
-        while(idx > 0){
-                idx = (idx- 1)/ 2;
-                printf("%d\n", p->cb_arr[idx]);
-        }
+        /* Энд өвөг эцгийг олох үйлдлийг хийнэ үү */
 }
 
 /*
@@ -67,14 +51,7 @@ void cb_ancestors(const CBTree *p, int idx)
 */
 int cb_height(const CBTree *p)
 {
-        int i = 0;
-        int h;
-        h = p->cb_len;
-        while(h > 0){
-                h = h / 2;
-                i++;
-        }
-        return i;
+        /* Энд өндрийг олох үйлдлийг хийнэ */
 }
 
 /*
@@ -84,21 +61,7 @@ int cb_height(const CBTree *p)
 */
 int cb_sibling(const CBTree *p, int idx)
 {
-        int sib;
-        if(idx == 0){
-                return -1;
-        }
-        if(idx % 2 == 1){
-                sib = idx + 1;
-        }
-        else {
-                sib = idx - 1;
-        }
-        if(sib >= p->cb_len){
-                return -1;
-        }
-        return sib;
-
+        /* Энд ах, дүүг олох үйлдлийг хийнэ үү */
 }
 
 /*
@@ -107,17 +70,7 @@ int cb_sibling(const CBTree *p, int idx)
 */
 void cb_preorder(const CBTree *p, int idx)
 {
-        int l;
-        int r;
-        if (idx <= p->cb_len){
-                printf("%d\n", p->cb_arr[idx]);
-                l = cb_left(p, idx);
-                r = cb_right(p, idx);
-                if (l != -1)
-                        cb_preorder(p, l);
-                if (r != -1)
-                        cb_preorder(p, r);
-        }
+        /* Энд pre-order-оор хэвлэх үйлдлийг хийнэ үү */
 }
 
 /*
@@ -126,17 +79,7 @@ void cb_preorder(const CBTree *p, int idx)
 */
 void cb_inorder(const CBTree *p, int idx)
 {
-        int l;
-        int r;
-        if (idx <= p->cb_len){   
-                l = cb_left(p, idx);
-                r = cb_right(p, idx);
-                if (l != -1)
-                        cb_inorder(p, l);
-                printf("%d\n", p->cb_arr[idx]);
-                if (r != -1)
-                        cb_inorder(p, r);
-        }
+        /* Энд in-order-оор хэвлэх үйлдлийг хийнэ үү */
 }
 
 /*
@@ -145,18 +88,9 @@ void cb_inorder(const CBTree *p, int idx)
  */
 void cb_postorder(const CBTree *p, int idx)
 {
-        int l;
-        int r;
-        if (idx <= p->cb_len){   
-                l = cb_left(p, idx);
-                r = cb_right(p, idx);
-                if (l != -1)
-                        cb_postorder(p, l);
-                if (r != -1)
-                        cb_postorder(p, r);
-                printf("%d\n", p->cb_arr[idx]);
-        }
+        /* Энд post-order-оор хэвлэх үйлдлийг хийнэ үү */
 }
+
 /*
   p-ийн зааж буй CBTree-с idx дугаартай зангилаанаас доошхи бүх навчийг олно.
   Навч тус бүрийн утгыг шинэ мөрөнд хэвлэнэ.
@@ -164,21 +98,7 @@ void cb_postorder(const CBTree *p, int idx)
 */
 void cb_leaves(const CBTree *p, int idx)
 {
-        int l;
-        int r;
-        if (idx >= p->cb_len)
-                return;
-        l = cb_left(p, idx);
-        r = cb_right(p, idx);
-        if (l == -1 && r == -1) {
-                printf("%d\n", p->cb_arr[idx]);
-                return;
-        }
-        if (l != -1)
-                cb_leaves(p, l);
-
-        if (r != -1)
-                cb_leaves(p, r);
+        /* Энд навчуудыг үйлдлийг хийнэ үү */
 }
 
 /*
@@ -189,7 +109,6 @@ void cb_leaves(const CBTree *p, int idx)
 void cb_descendants(const CBTree *p, int idx)
 {
         /* Энд үр садыг олох үйлдлийг хийнэ үү */
-        int t;
 }
 
 
@@ -199,7 +118,7 @@ void cb_descendants(const CBTree *p, int idx)
 */
 int cb_size(const CBTree *p)
 {
-        return p->cb_len;	
+        /* Энд хэмжээг олох үйлдлийг хийнэ үү */	
 }
 
 
@@ -211,4 +130,3 @@ int cb_level(const CBTree *p, int x)
 {
         /* Энд түвшинг олох үйлдлийг хийнэ үү */
 }
-
