@@ -189,6 +189,7 @@ void cb_leaves(const CBTree *p, int idx)
 void cb_descendants(const CBTree *p, int idx)
 {
         /* Энд үр садыг олох үйлдлийг хийнэ үү */
+        int t;
 }
 
 
