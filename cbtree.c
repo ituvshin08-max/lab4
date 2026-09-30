@@ -164,7 +164,24 @@ void cb_postorder(const CBTree *p, int idx)
 */
 void cb_leaves(const CBTree *p, int idx)
 {
-        /* Энд навчуудыг үйлдлийг хийнэ үү */
+        void cb_leaves(const CBTree *p, int idx)
+{
+        int l;
+        int r;
+        if (idx >= p->cb_len)
+                return;
+        l = cb_left(p, idx);
+        r = cb_right(p, idx);
+        if (l == -1 && r == -1) {
+                printf("%d\n", p->cb_arr[idx]);
+                return;
+        }
+        if (l != -1)
+                cb_leaves(p, left);
+
+        if (r != -1)
+                cb_leaves(p, right);
+}
 }
 
 /*
