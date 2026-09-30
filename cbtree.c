@@ -15,7 +15,7 @@ void cb_push(CBTree *p, int x)
 */
 int cb_left(const CBTree *p, int idx)
 {
-        if((idx * 2 + 1) > p->cb_len){
+        if((idx * 2 + 1) >= p->cb_len){
                 return -1;
         }
         return idx * 2 + 1;
@@ -28,7 +28,7 @@ int cb_left(const CBTree *p, int idx)
 int cb_right(const CBTree *p, int idx)
 {       
         
-        if((idx * 2 + 2) > p->cb_len){
+        if((idx * 2 + 2) >= p->cb_len){
                   return -1;
         } 
         return idx * 2 + 2; 
@@ -71,7 +71,7 @@ int cb_height(const CBTree *p)
         int h;
         h = p->cb_len;
         while(h > 0){
-                h = p->cb_len / 2;
+                h = h / 2;
                 i++;
         }
         return i;
@@ -94,7 +94,7 @@ int cb_sibling(const CBTree *p, int idx)
         else {
                 sib = idx - 1;
         }
-        if(sib > p->cb_len){
+        if(sib >= p->cb_len){
                 return -1;
         }
         return sib;
@@ -107,7 +107,7 @@ int cb_sibling(const CBTree *p, int idx)
 */
 void cb_preorder(const CBTree *p, int idx)
 {
-        /* Энд pre-order-оор хэвлэх үйлдлийг хийнэ үү */
+        
 }
 
 /*
@@ -116,7 +116,7 @@ void cb_preorder(const CBTree *p, int idx)
 */
 void cb_inorder(const CBTree *p, int idx)
 {
-        /* Энд in-order-оор хэвлэх үйлдлийг хийнэ үү */
+        
 }
 
 /*
@@ -125,7 +125,7 @@ void cb_inorder(const CBTree *p, int idx)
  */
 void cb_postorder(const CBTree *p, int idx)
 {
-        /* Энд post-order-оор хэвлэх үйлдлийг хийнэ үү */
+        
 }
 
 /*
