@@ -109,7 +109,7 @@ void cb_preorder(const CBTree *p, int idx)
 {
         int l;
         int r;
-        if (idx <= p->cb_len){
+        if (idx < p->cb_len){
                 printf("%d\n", p->cb_arr[idx]);
                 l = cb_left(p, idx);
                 r = cb_right(p, idx);
@@ -128,7 +128,7 @@ void cb_inorder(const CBTree *p, int idx)
 {
         int l;
         int r;
-        if (idx <= p->cb_len){   
+        if (idx < p->cb_len){   
                 l = cb_left(p, idx);
                 r = cb_right(p, idx);
                 if (l != -1)
@@ -147,7 +147,7 @@ void cb_postorder(const CBTree *p, int idx)
 {
         int l;
         int r;
-        if (idx <= p->cb_len){   
+        if (idx < p->cb_len){   
                 l = cb_left(p, idx);
                 r = cb_right(p, idx);
                 if (l != -1)
@@ -218,7 +218,7 @@ int cb_size(const CBTree *p)
 */
 int cb_level(const CBTree *p, int x)
 {
-        int idx, a;
+        int idx, a = 0;
         idx = cb_search(p,x);
         if (idx == -1)
                 return -1;
