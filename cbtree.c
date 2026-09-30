@@ -107,7 +107,7 @@ int cb_sibling(const CBTree *p, int idx)
 */
 void cb_preorder(const CBTree *p, int idx)
 {
-        
+        int t;
 }
 
 /*
