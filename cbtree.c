@@ -56,7 +56,10 @@ int cb_search(const CBTree *p, int x)
 */
 void cb_ancestors(const CBTree *p, int idx)
 {
-        /* Энд өвөг эцгийг олох үйлдлийг хийнэ үү */
+        while(idx > 0){
+                idx = (idx- 1)/ 2;
+                printf("%d\n", p->cb_arr[idx]);
+        }
 }
 
 /*
@@ -64,7 +67,14 @@ void cb_ancestors(const CBTree *p, int idx)
 */
 int cb_height(const CBTree *p)
 {
-        /* Энд өндрийг олох үйлдлийг хийнэ */
+        int i = 0;
+        int h;
+        h = p->cb_len;
+        while(h > 0){
+                h = p->cb_len / 2;
+                i++;
+        }
+        return i;
 }
 
 /*
@@ -74,7 +84,21 @@ int cb_height(const CBTree *p)
 */
 int cb_sibling(const CBTree *p, int idx)
 {
-        /* Энд ах, дүүг олох үйлдлийг хийнэ үү */
+        int sib;
+        if(idx == 0){
+                return -1;
+        }
+        if(idx % 2 == 1){
+                sib = idx + 1;
+        }
+        else {
+                sib = idx - 1;
+        }
+        if(sib > p->cb_len){
+                return -1;
+        }
+        return sib;
+
 }
 
 /*
