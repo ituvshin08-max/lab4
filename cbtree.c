@@ -151,9 +151,9 @@ void cb_postorder(const CBTree *p, int idx)
                 l = cb_left(p, idx);
                 r = cb_right(p, idx);
                 if (l != -1)
-                        cb_inorder(p, l);
+                        cb_postorder(p, l);
                 if (r != -1)
-                        cb_inorder(p, r);
+                        cb_postorder(p, r);
                 printf("%d\n", p->cb_arr[idx]);
         }
 }
@@ -163,8 +163,6 @@ void cb_postorder(const CBTree *p, int idx)
   Навчыг зүүнээс баруун тийш олдох дарааллаар хэвлэнэ.
 */
 void cb_leaves(const CBTree *p, int idx)
-{
-        void cb_leaves(const CBTree *p, int idx)
 {
         int l;
         int r;
@@ -177,11 +175,10 @@ void cb_leaves(const CBTree *p, int idx)
                 return;
         }
         if (l != -1)
-                cb_leaves(p, left);
+                cb_leaves(p, l);
 
         if (r != -1)
-                cb_leaves(p, right);
-}
+                cb_leaves(p, r);
 }
 
 /*
