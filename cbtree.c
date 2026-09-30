@@ -15,8 +15,10 @@ void cb_push(CBTree *p, int x)
 */
 int cb_left(const CBTree *p, int idx)
 {
-        /* Энд зүүн хүүхдийн индексийг буцаах үйлдлийг хийнэ үү */
-}
+        if((idx * 2 + 1) <= p->cb_len)
+                return (idx * 2 + 1); 
+        return -1;
+}       
 
 /*
   p-ийн зааж буй CBTree-д idx индекстэй оройны баруун хүүгийн индексийг буцаана.
