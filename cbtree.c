@@ -157,7 +157,6 @@ void cb_postorder(const CBTree *p, int idx)
                 printf("%d\n", p->cb_arr[idx]);
         }
 }
-tt
 /*
   p-ийн зааж буй CBTree-с idx дугаартай зангилаанаас доошхи бүх навчийг олно.
   Навч тус бүрийн утгыг шинэ мөрөнд хэвлэнэ.
