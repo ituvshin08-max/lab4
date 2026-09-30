@@ -188,7 +188,17 @@ void cb_leaves(const CBTree *p, int idx)
 */
 void cb_descendants(const CBTree *p, int idx)
 {
-        /* Энд үр садыг олох үйлдлийг хийнэ үү */
+    if (idx <= p->cb_len)
+    {
+        int l = cb_left(p, idx);
+        int r = cb_right(p, idx);
+        if (l != -1){
+            cb_preorder(p, l);
+        } 
+        if (r != -1){
+            cb_preorder(p, r);
+        }
+    }
 }
 
 
