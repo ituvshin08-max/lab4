@@ -188,17 +188,13 @@ void cb_leaves(const CBTree *p, int idx)
 */
 void cb_descendants(const CBTree *p, int idx)
 {
-    if (idx <= p->cb_len)
-    {
-        int l = cb_left(p, idx);
-        int r = cb_right(p, idx);
-        if (l != -1){
-            cb_preorder(p, l);
-        } 
-        if (r != -1){
-            cb_preorder(p, r);
-        }
-    }
+      if (idx < 0 || idx >= p->cb_len)
+        return;
+
+    int l = cb_left(p, idx);
+
+    if (l != -1)
+        cb_preorder(p, l);
 }
 
 
