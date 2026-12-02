@@ -214,13 +214,14 @@ int cb_size(const CBTree *p)
 */
 int cb_level(const CBTree *p, int x)
 {
-        int idx, a = 0;
-        idx = cb_search(p,x);
-        if (idx == -1)
-                return -1;
-        while(idx > 0){
-                idx = (idx - 1) / 2;
-                a++;
-        }
-        return a;
+         int idx = cb_search(p, x);
+    if (idx == -1)
+        return -1;
+    int a = 1;
+
+    while (idx > 0) {
+        idx = (idx - 1) / 2;
+        a++;
+    }
+    return a;
 }
