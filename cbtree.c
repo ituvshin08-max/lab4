@@ -188,13 +188,17 @@ void cb_leaves(const CBTree *p, int idx)
 */
 void cb_descendants(const CBTree *p, int idx)
 {
-      if (idx < 0 || idx >= p->cb_len)
-        return;
-
-    int l = cb_left(p, idx);
-
-    if (l != -1)
-        cb_preorder(p, l);
+    if (idx <= p->cb_len)
+    {
+        int l = cb_left(p, idx);
+        int r = cb_right(p, idx);
+        if (l != -1){
+            cb_preorder(p, l);
+        } 
+        if (r != -1){
+            cb_preorder(p, r);
+        }
+    }
 }
 
 
@@ -214,14 +218,13 @@ int cb_size(const CBTree *p)
 */
 int cb_level(const CBTree *p, int x)
 {
-         int idx = cb_search(p, x);
-    if (idx == -1)
-        return -1;
-    int a = 1;
-
-    while (idx > 0) {
-        idx = (idx - 1) / 2;
-        a++;
-    }
-    return a;
+        int idx, a = 0;
+        idx = cb_search(p,x);
+        if (idx == -1)
+                return -1;
+        while(idx > 0){
+                idx = (idx - 1) / 2;
+                a++;
+        }
+        return a;
 }
